@@ -3,14 +3,17 @@ HW 11 due tonight
 Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
     cumulative
     a bit more emphasis on programming logic, content since exam 3
+        (sequences, global invariants)
     midterm equivalent in Canvas
 
 --> I'll post review material soon
 
---> we'll spend some time Thursday reviewing
+--> we'll spend time Thursday reviewing
 
 --> Rachel and Drake will have a review session on Tuesday, December 15
     1:30-3:30 pm in DUE 1118
+
+
 
 //////////////////////////////
 
@@ -28,10 +31,9 @@ Global variables and global invariants.
 
 
 - GLOBAL INVARIANTS specify constraints about global variables
-    --> global invariants  must be true initially
+    --> must be true initially
 
-    --> global invariants become both a precondition and a postcondition
-    for all functions
+    --> unwritten precondition/postcondition for all functions
 
     --> functions that modify global variables must:
         - not allow parameters that could violate global invariants
@@ -57,22 +59,25 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    age >= 0
 
---> setAge precondition?
+--> setAge precondition? a >= 0
 
---> setAge postcondition?
+
+--> setAge postcondition? age == a
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
-    - Requires: what kind of parameters should we not allow?
+    - Requires?
+        parameters: make sure to only allow parameters that won't 
+            violate the invariants
 
-    - Modifies: list any global variables that are changed
+    - Modifies? say if a global variable has changed
 
-    - Ensures: describe impact of function on global variables
-        Use In(globalVariable) to reference global variable
-        value at beginning of function
+    - Ensures?
+        describe how each global variable changes by the end of the function 
 
 
 
@@ -156,27 +161,42 @@ Functions:
 
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
+        NO 
+
 
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+        Yes (and on should be set to true )
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
+        NO, can only change the speed by 1 at a time 
 
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
+        Yes 
 
     Fan on, speed 3, rotate on. Can we call makeRotate()?
+        No (because it is already rotating )
+
 
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
+        No (because the speed is already 5)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
+        No (that speed isn't allowed)
 
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
+        Yes (and fan should be marked as off)
 
 
 
 setSpeed(speed: Z) preconditions?
+    difference between speed and curSpeed should be exactly 1
+    speed needs to be between 0 and 5
+    rotateOn -> speed >= 3
+    
 
 
     postconditions?
+        describe how we are changing curSpeed == speed 
 
 ///////////////////////////
 
@@ -204,6 +224,18 @@ We need to show termination to achieve total correctness
 
 ////////////////////////////////////////
 
+
+Termination with recursion.
+    - can use induction
+    - see example
+
+
+////////////////////////////////////////
+
+<-- stopped here, will continue Thursday
+
+////////////////////////////////////////
+
 Termination with a loop.
     - create measure of how much work is left
         (i.e., how many iterations are left)
@@ -215,13 +247,6 @@ Termination with a loop.
         has finished
 
     - see example
-
-
-
-Termination with recursion.
-    - can use induction
-    - see example
-
 
 
 Collatz function.

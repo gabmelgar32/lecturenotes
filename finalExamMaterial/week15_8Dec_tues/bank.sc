@@ -10,13 +10,29 @@ val eliteMin: Z = 1000000 // $1M is the minimum balance for elite members
 
 //these are the global invariants
 @spec def inv = Invariant(
+    //account balance must never be negative
   balance >= 0,
+
+  //elite status tracks with how the balance compares to the threshold
   elite == (balance >= eliteMin)
 )
 
 def deposit(amount: Z): Unit = {
+    Contract(
+        Requires(
+            amount >= 0
+        ),
+        Modifies(balance, elite),
+        Ensures(
+            balance == In(balance) + amount
+        )
+    )
+
     //what is an unwritten precondition about the global invariants?
+    //balance >= 0, elite == (balance >= eliteMin)
+
     //what is an unwritten postcondition about the global invariants?
+    //balance >= 0, elite == (balance >= eliteMin)
 
     balance = balance + amount
 
@@ -26,8 +42,17 @@ def deposit(amount: Z): Unit = {
 }
 
 def withdraw(amount: Z): Unit = {
+    Contract(
+        Requires(amount <= balance),
+        Modifies(balance, elite),
+        Ensures(balance == In(balance) - amount)
+    )
+
     //what is an unwritten precondition about the global invariants?
+    //balance >= 0, elite == (balance >= eliteMin)
+
     //what is an unwritten postcondition about the global invariants?
+    //balance >= 0, elite == (balance >= eliteMin)
 
     balance = balance - amount
 
@@ -42,7 +67,7 @@ def withdraw(amount: Z): Unit = {
 
 deposit(500000)
 assert(balance == 500000 & !elite)
-deposit(600000)
+
 assert(balance == 1100000 & elite)
 withdraw(150000)
 assert(balance == 950000 & !elite)
