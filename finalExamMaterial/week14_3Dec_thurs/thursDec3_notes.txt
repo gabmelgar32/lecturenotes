@@ -1,5 +1,13 @@
 HW 11 due Tuesday, December 8
 
+Hack K-State extra credit: https://hackkstate.tech/
+
+Email me (juliet@ksu.edu) if you are interested in being
+ a CIS 200 UTA in spring
+
+ Two lab times I need help with: Mon/Wed 2:30-4:20
+    and Tues/Thurs 1:05-2:55
+
 ///////////////////////////
 
 Today:
@@ -42,7 +50,33 @@ Example: containsElem.sc
 
 (in-class quiz)
 
+#3:
+
+def doStuff(nums: ZS): B= {
+    var i: Z = 0
+    var test: B = false
+    while (i < nums.size) {
+        Invariant(
+            Modifies(i,test),
+            i >= 0,
+            i <= nums.size,
+            test == false→ ( ∀(0 until i) (k => (nums(k) ≤ 0) )),
+            
+            test == true → ( ∃(0 until i) (k => (nums(k) > 0) ))
+        )
+
+        if (nums(i) > 0) {
+            test = true
+        }
+        i = i + 1
+    }
+
+    return test
+}
+
 /////////////////////////////
+
+<-- talked about the 
 
 Global variables and global invariants.
 
