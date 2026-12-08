@@ -9,9 +9,10 @@ var elite: B = F
 val eliteMin: Z = 1000000 // $1M is the minimum balance for elite members
 
 //these are the global invariants
+//this is saying that no matter what these constraints should not be violated
 @spec def inv = Invariant(
-  balance >= 0,
-  elite == (balance >= eliteMin)
+  balance >= 0, //should never be possible that a persons balance is negative
+  elite == (balance >= eliteMin) //the value of elite is the same if balance is greater than the elite balance
 )
 
 def deposit(amount: Z): Unit = {

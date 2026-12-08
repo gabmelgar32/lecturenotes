@@ -3,6 +3,7 @@ HW 11 due tonight
 Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
     cumulative
     a bit more emphasis on programming logic, content since exam 3
+        (sequences and global invariants will be open ended questions)
     midterm equivalent in Canvas
 
 --> I'll post review material soon
@@ -57,16 +58,20 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    we would have an invariant of age >= 0. 
 
 --> setAge precondition?
+    we want a preconditon that a should be greater than or equal to 0. a >= 0, don't want parameters that will violate the precondtion
 
 --> setAge postcondition?
+    age == 0.
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
+        parameters: make sure to only allow parameters that wont violate invariants 
 
     - Modifies: list any global variables that are changed
 
@@ -156,27 +161,41 @@ Functions:
 
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
+    //no would violate the global invariant, set speed function cannot adjust the rotation
 
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+    //yes and on should be set to true 
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
+    //NO, can only change speed by 1 at a time
 
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
+    //yes
 
     Fan on, speed 3, rotate on. Can we call makeRotate()?
+    //no cannot make it rotate when it is already rotating
 
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
+    //no because the speed is already 5
 
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
+    //no because speed can only go up to 5
 
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
+
+    //yes changeds it by 1, fan should be marked as off 
 
 
 
 setSpeed(speed: Z) preconditions?
-
+    //difference between speed and curSpeed should be exactly 1
+    //speed needs to be between 0 and 5.
+    //rotateOn __>: speed >= 3
+    //fanOn __>: speed > 0 //not needed because its being tracked by global invaraint
 
     postconditions?
+        //describe how we are changing curSpeed == Speed
+        //when checking, in the calling code will fail intially. check then comment out the calling code
 
 ///////////////////////////
 
