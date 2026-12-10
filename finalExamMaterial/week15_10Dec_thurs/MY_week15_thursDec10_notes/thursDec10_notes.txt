@@ -1,0 +1,109 @@
+
+Today:
+- proving termination with a loop
+- Halting problem
+- specifications in practice
+- final exam review
+
+////////////////////////////////////
+
+Termination with a loop.
+    - create measure of how much work is left
+        (i.e., how many iterations are left)
+        --> should be a nonnegative integer
+
+    - show that the measure DECREASES with each iteration
+
+    - show that if there is no more work to do, then the loop
+        has finished
+
+    - see example
+
+
+Collatz function.
+
+
+
+////////////////////////////////////////
+
+Decidability - whether a problem can be decided one way or another
+
+Halting problem - given a computer program and a set of inputs
+    can you write another program to determine if the original
+    program will halt for the inputs?
+
+
+
+///////////////////////////
+
+What to do with specifications in practice?
+
+precondition violated?
+
+
+postcondition check?
+
+
+global invariants check?
+
+
+
+--> why might this would be preferable to only using test cases?
+
+
+/////////////////////////////
+
+See Java Account example 
+
+//////////////////////////////////////
+
+Final exam: Wednesday, December 16 2:00-3:50 pm in DUE 1109
+    --> midterm equivalent in Canvas
+
+
+Drake and Rachel final exam review session: 
+    Tuesday, December 15 1:30-3:30 pm in DUE 1118
+
+
+
+Office hour times during finals week.
+
+
+
+Closed notes, closed computers
+
+Cumulative. Similar format as previous exams.
+
+- recommend reviewing previous exams and practice exams
+- recommend reworking in-class and practice quizzes
+
+- final exam practice problems
+    --> these don't include all possible problem types
+    --> all topics include:
+        - all topics listed for Exam 1
+        - all topics listed for Exam 2
+        - all topics listed for Exam 3
+        - verifying programs with sequences
+        - verifying programs with global variables and global invariants
+        - termination
+
+
+(How to find list of topics from previous exams?)
+
+
+//////////////////////////////////
+
+in-class quiz
+
+//////////////////////////////////
+
+
+Do **sequence (#9), **globals (#10)
+
+
+
+
+//////////////////////////////////
+
+Continue practice problems
+(starting with loop/function program (#7) )
