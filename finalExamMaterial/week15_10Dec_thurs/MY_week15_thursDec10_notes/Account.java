@@ -27,6 +27,7 @@ public class Account {
         _elite = false;
 
         //what should we do here?
+        globalAsserts();
 
     }
     /*@
@@ -35,6 +36,11 @@ public class Account {
     */
     public void deposit(int amount) {
         //what do we do here?
+
+        globalAsserts();
+        if(amount < 0){
+            throw new Excetpion("Preconditon violated: deposit amount");
+        }
 
         //if my precondition is violated
         if (amount < 0) {
@@ -49,6 +55,9 @@ public class Account {
         }
 
         //what do we do here?
+
+        globalAsserts(); 
+        assert getBalance() == oldBalance + amount;
         
         //assert whatever our postcondition is
         assert _balance == oldBalance + amount;

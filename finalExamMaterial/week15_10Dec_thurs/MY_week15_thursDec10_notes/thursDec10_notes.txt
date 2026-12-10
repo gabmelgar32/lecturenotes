@@ -32,19 +32,37 @@ Halting problem - given a computer program and a set of inputs
     can you write another program to determine if the original
     program will halt for the inputs?
 
+//use proof by contradiction
+//we would assume for the sake of contradiction that I can write a program that takes another program and a set of inputs and detmine. wether that program terminates on those inputs
+//we could write:
+    def Halt(Function, Input):
+        if(Function(Input) halts): return true
+        else return false
+
+//we could also write:
+    def DoOpposite(Function):
+        if(Halt(Function, Function) returns true): loop forever
+        else return(i.e. halt)
+
+Consider DoOpposite(DoOpposite).
+
+Case 1. DoOpposite(DoOpposite) halts. then the if condition must have been false, so Halt(doOpposite,doOpposite)
 
 
 ///////////////////////////
 
 What to do with specifications in practice?
 
-precondition violated?
+//as part of documentation, write precondtions and postconditions
+
+precondition violated? //either return an error or throw an exception
 
 
-postcondition check?
+postcondition check? // assert before returning(which would make it crash if it wasnt met)
 
 
-global invariants check?
+global invariants check? 
+    //at the beginng of each function, at the end of each function. 
 
 
 
